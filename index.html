@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tillykke</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+</head>
+
+<body class="typing-mode">
+
+    <div class="light-orb"></div>
+    <div class="light-orb"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-layout hidden" id="mainContent">
+
+        <div class="left-side">
+            <h1>Tillykke med fødselsdagen</h1>
+            <p class="subtitle">Vælg en gave</p>
+        </div>
+
+        <div class="right-side">
+
+            <div class="gift-card" onclick="selectGift('Øl', this)">
+                <div class="icon">🍻</div>
+                <h3>Jeg giver en øl eller to eller ...</h3>
+                <p>en aftens øl</p>
+            </div>
+
+            <div class="gift-card" id="runawayCard">
+                <div class="inner">
+                    <div class="icon">🚗</div>
+                    <h3>Fabriksny bil</h3>
+                    <p>En helt ny bil</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p id="message"></p>
+    <div class="hearts"></div>
+    <div class="focus-overlay" id="focusOverlay"></div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

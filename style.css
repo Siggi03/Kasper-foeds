@@ -1,0 +1,589 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+/* ============================= */
+/* BODY – Apple Luxury */
+/* ============================= */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0, 0, 0, 0.75), transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(108, 108, 108, 0.598), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(50, 50, 50, 0.702), transparent 60%),
+        linear-gradient(135deg, #9a999b, #5e5c5c);
+
+    background-size: 200% 200%;
+    animation: luxuryFloat 25s ease infinite;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+@keyframes luxuryFloat {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Soft cinematic glow */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), transparent 70%);
+    mix-blend-mode: soft-light;
+    z-index: 0;
+}
+
+/* ============================= */
+/* MAIN LAYOUT */
+/* ============================= */
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: relative;
+    z-index: 5;
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================= */
+/* LEFT SIDE */
+/* ============================= */
+
+.left-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    color: #222;
+    position: relative;
+    z-index: 5;
+}
+
+.left-side h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5em;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    background: linear-gradient(90deg, #db0a0a, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.left-side h2 {
+    font-weight: 300;
+    opacity: 0.6;
+    margin-top: 15px;
+}
+
+.subtitle {
+    opacity: 0.6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1em;
+    margin-top: 30px;
+    background: linear-gradient(180deg, #db0a0a, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.letter {
+    margin-top: 30px;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 380px;
+    opacity: 0.8;
+}
+
+/* ============================= */
+/* RIGHT SIDE */
+/* ============================= */
+
+.right-side {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 60px;
+}
+
+/* ============================= */
+/* GIFT CARDS */
+/* ============================= */
+
+.gift-card {
+    width: 300px;
+    height: 420px;
+    flex-shrink: 0;
+    padding: 45px 35px;
+    border-radius: 32px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    position: relative;
+
+    opacity: 0;
+    animation: cardIn 0.8s ease forwards;
+
+    transition: all 0.5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.gift-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.gift-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.gift-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gift-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.12),
+        0 0 60px rgba(255, 0, 38, 0.35);
+}
+
+.gift-card .icon {
+    font-size: 60px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+.gift-card h3 {
+    font-size: 28px;
+    margin-bottom: 14px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.gift-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* ============================= */
+/* FLOATING HEARTS (Behind Cards) */
+/* ============================= */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    /* behind layout (z-index 5 & 10) */
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 18px;
+    color: rgba(255, 120, 150, 0.15);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+    }
+}
+
+/* ============================= */
+/* SUCCESS SCREEN */
+/* ============================= */
+
+.success-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #222;
+    text-align: center;
+}
+
+.success-container h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.success-container h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 900px) {
+
+    .main-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-side,
+    .right-side {
+        width: 100%;
+        height: auto;
+        padding: 50px;
+    }
+
+    .right-side {
+        flex-direction: column;
+    }
+
+    .gift-card {
+        width: 90%;
+        max-width: 340px;
+    }
+}
+
+/* ============================= */
+/* CINEMATIC FOCUS MODE */
+/* ============================= */
+
+.focus-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.2);
+
+    opacity: 0;
+    pointer-events: none;
+    /* 👈 vigtigt */
+    transition: opacity 0.6s ease;
+    z-index: 50;
+}
+
+.focus-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    /* 👈 først når aktiv */
+}
+
+.gift-card.focused {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.15);
+    width: 340px;
+    height: 420px;
+    z-index: 100;
+    box-shadow:
+        0 60px 120px rgba(0, 0, 0, 0.2),
+        0 0 120px rgba(255, 182, 193, 0.4);
+    transition: all 0.8s cubic-bezier(.16, 1, .3, 1);
+}
+
+.main-layout.blurred {
+    filter: blur(10px);
+    transition: filter 0.6s ease;
+}
+
+/* ============================= */
+/* CINEMATIC EXPLOSION MODE */
+/* ============================= */
+
+.gift-card.exploding {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: 200;
+    animation: explodeSequence 1.8s forwards;
+}
+
+@keyframes explodeSequence {
+
+    /* Center + pause */
+    0% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    30% {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    /* Shake */
+    40% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(1deg);
+    }
+
+    45% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(-1deg);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(2deg);
+    }
+
+    55% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(-2deg);
+    }
+
+    60% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
+    }
+
+    /* Explosion */
+    80% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0.8;
+        filter: blur(8px);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+        filter: blur(20px);
+    }
+}
+
+/* Fade resten ud */
+.main-layout.fade-out {
+    animation: layoutFade 1.8s forwards;
+}
+
+@keyframes layoutFade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* White flash effect */
+.flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    z-index: 150;
+    pointer-events: none;
+    animation: flashBang 1.8s forwards;
+}
+
+@keyframes flashBang {
+    0% {
+        opacity: 0;
+    }
+
+    65% {
+        opacity: 0;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============================= */
+/* CINEMATIC CARD EXPLOSION */
+/* ============================= */
+
+.gift-card.exploding {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 200;
+    animation: explodeSequence 1.6s forwards ease-in-out;
+}
+
+@keyframes explodeSequence {
+
+    /* Flyt til center */
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    25% {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    /* Shake */
+    35% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(1deg);
+    }
+
+    40% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(-1deg);
+    }
+
+    45% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(2deg);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(-2deg);
+    }
+
+    55% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
+    }
+
+    /* Explosion */
+    80% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================= */
+/* CENTER */
+/* ============================= */
+
+.gift-card.centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: 200;
+    transition: transform 0.6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.gift-card.final-explode {
+    animation: finalBoom 0.6s forwards ease-out;
+}
+
+@keyframes finalBoom {
+    0% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+.card-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+}
+
+.card {
+    width: 150px;
+    height: 200px;
+    background: #3498db;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    position: relative;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+/* Gør kortet uklikkeligt */
+.runaway {
+    pointer-events: none;
+}
+
+/* Flygtende kort */
+.runaway {
+    pointer-events: none;
+    /* kan ikke klikkes */
+}
+
+.runaway .inner {
+    transition: transform 0.2s ease;
+}
+
+#runawayCard {
+    pointer-events: none;
+    transition: transform 0.15s linear;
+}
+
+#runawayCard {
+    z-index: 2;
+    position: relative;
+}
